@@ -1,16 +1,15 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const hRef = useRef(null);
 
   const applyExactOriginalTheme = (isDark) => {
-    const htmlEl = document.documentElement;
-    const bodyEl = document.body;
-    htmlEl.classList.toggle("dark-theme", isDark);
-    bodyEl.classList.toggle("light-mode", isDark);
+    document.documentElement.classList.toggle("dark-theme", isDark);
+    document.body.classList.toggle("light-mode", isDark);
     localStorage.setItem("portfolioTheme", isDark ? "dark" : "light");
     const h = hRef.current;
     if (h) {
@@ -18,6 +17,26 @@ export default function Navbar() {
       if (icon) icon.className = isDark ? "fas fa-sun" : "fas fa-moon";
     }
   };
+
+  useEffect(() => {
+    ["/", "/about", "/skills", "/projects", "/contact"].forEach((r) => router.prefetch(r));
+    const handleSpaLinks = (e) => {
+      const a = e.target.closest("a");
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (!href || !href.startsWith("/") || href.endsWith(".pdf") || a.target === "_blank") return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (href !== window.location.pathname) {
+        router.push(href);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      const navMenu = hRef.current && hRef.current.querySelector(".nav-links, .nav-menu, nav ul");
+      if (navMenu) navMenu.classList.remove("active");
+    };
+    document.addEventListener("click", handleSpaLinks);
+    return () => document.removeEventListener("click", handleSpaLinks);
+  }, [router]);
 
   useEffect(() => {
     const h = hRef.current;
@@ -35,6 +54,10 @@ export default function Navbar() {
     s.id = "orig-site-js";
     s.src = "/script.js?v=" + Date.now();
     document.body.appendChild(s);
+    const t = setTimeout(() => {
+      if (typeof window.__runHiraEffects === "function") window.__runHiraEffects();
+    }, 80);
+    return () => clearTimeout(t);
   }, [pathname]);
 
   const handleHeaderClick = (e) => {

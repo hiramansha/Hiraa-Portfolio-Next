@@ -798,3 +798,9 @@ footer {
 header, .navbar { position: fixed !important; top: 14px !important; left: 0 !important; right: 0 !important; z-index: 99999 !important; transform: none !important; opacity: 1 !important; visibility: visible !important; }
 body { padding-top: 96px !important; }
 @media (max-width: 768px) { body { padding-top: 84px !important; } }
+
+/* HIRA_SPA_ANIMATIONS */
+.hira-reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.hira-reveal.is-in { opacity: 1; transform: translateY(0); }
+.service-card, .project-card, .skill-card, .competency-card, .stat-card, .cert-card, .info-card { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease !important; }
+.service-card:hover, .project-card:hover, .skill-card:hover, .competency-card:hover, .stat-card:hover, .cert-card:hover, .info-card:hover { transform: translateY(-6px) !important; }

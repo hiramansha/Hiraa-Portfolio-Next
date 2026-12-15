@@ -182,3 +182,42 @@ function showToast(msg) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
+
+;(function(){
+  function runPageEffects(){
+    document.querySelectorAll(".skill-progress, .progress-fill, .bar-fill, [data-progress], [data-width], [data-percent]").forEach(function(bar){
+      var pct = bar.getAttribute("data-progress") || bar.getAttribute("data-width") || bar.getAttribute("data-percent");
+      if(!pct){
+        var card = bar.closest(".skill-card, .competency-card, .progress-item, .skill-bar, div");
+        if(card){
+          var m = card.textContent.match(/(\d{1,3})%/);
+          if(m) pct = m[1] + "%";
+        }
+      }
+      if(pct){
+        if(!String(pct).includes("%")) pct = pct + "%";
+        bar.style.transition = "width 1.1s cubic-bezier(0.22, 1, 0.36, 1)";
+        requestAnimationFrame(function(){ bar.style.width = pct; });
+      }
+    });
+    var targets = document.querySelectorAll("section, .service-card, .project-card, .skill-card, .competency-card, .stat-card, .timeline-item, .cert-card, .info-card, .contact-form, .hero-content, .hero-visual");
+    targets.forEach(function(el, i){
+      if(!el.classList.contains("hira-reveal")){
+        el.classList.add("hira-reveal");
+        el.style.transitionDelay = ((i % 4) * 70) + "ms";
+      }
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    targets.forEach(function(el){ io.observe(el); });
+  }
+  window.__runHiraEffects = runPageEffects;
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", runPageEffects);
+  else runPageEffects();
+})();
