@@ -793,17 +793,3 @@ footer {
   }
   .nav-links.open { display: flex; }
 }
-
-/* === SMOOTH PORTFOLIO ANIMATIONS === */
-@keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
-@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
-main { animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.floating-badge, .hero-badge, .float-card { animation: floatSlow 3.8s ease-in-out infinite; }
-.service-card, .project-card, .skill-card, .stat-card, .timeline-item, .cert-card, .info-card, .contact-card { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease !important; }
-.service-card:hover, .project-card:hover, .skill-card:hover, .stat-card:hover, .cert-card:hover, .info-card:hover { transform: translateY(-6px) scale(1.012); }
-.reveal-anim { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-.reveal-anim.is-visible { opacity: 1; transform: translateY(0); }
-
-/* HEADER_CLEARANCE_FIX */
-main { padding-top: 110px !important; }
-@media (max-width: 768px) { main { padding-top: 95px !important; } }

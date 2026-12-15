@@ -1,14 +1,39 @@
+window.__runOrigScript = function() {
+// 1. Instant Theme Sync (No White Flash)
+(function applySavedTheme() {
+  const saved = localStorage.getItem('portfolioTheme');
+  // Default dark theme unless user explicitly selects light
+  if (saved !== 'light') {
+    document.documentElement.classList.add('dark-theme');
+    if (document.body) document.body.classList.add('light-mode');
   } else {
+    document.documentElement.classList.remove('dark-theme');
+    if (document.body) document.body.classList.remove('light-mode');
   }
 })();
 
-document.addEventListener('DOMContentLoaded', () => {
+{
+
   const htmlEl = document.documentElement;
   const bodyEl = document.body;
+  const themeBtn = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
 
+  function syncThemeUI() {
+    const isDark = htmlEl.classList.contains('dark-theme');
+    bodyEl.classList.toggle('light-mode', isDark);
+    if (themeIcon) {
+      themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
     }
   }
+  syncThemeUI();
 
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const willBeDark = !htmlEl.classList.contains('dark-theme');
+      htmlEl.classList.toggle('dark-theme', willBeDark);
+      localStorage.setItem('portfolioTheme', willBeDark ? 'dark' : 'light');
+      syncThemeUI();
     });
   }
 
@@ -183,26 +208,5 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
-;(function(){
-  function initAnimations(){
-    const targets = document.querySelectorAll("section, .service-card, .project-card, .skill-card, .stat-card, .timeline-item, .cert-card, .info-card, .contact-form, .hero-content, .hero-visual");
-    targets.forEach((el, i) => {
-      if (!el.classList.contains("reveal-anim")) {
-        el.classList.add("reveal-anim");
-        el.style.transitionDelay = ((i % 4) * 65) + "ms";
-      }
-    });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06 });
-    targets.forEach((el) => io.observe(el));
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAnimations);
-  else initAnimations();
-  new MutationObserver(() => initAnimations()).observe(document.body, { childList: true, subtree: true });
-})();
+};
+if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", window.__runOrigScript); } else { window.__runOrigScript(); }
