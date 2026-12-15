@@ -874,21 +874,28 @@ header ~ div img, .hero-img, .profile-img {
   animation: hiraContinuousFloat 4s ease-in-out infinite !important;
 }
 
+
 /* HIRA_FINAL_ANIMATIONS */
-@keyframes hiraMarqueeRun { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
-@keyframes hiraCardEnter { 0% { opacity: 0; transform: translateY(32px) scale(0.96); } 100% { opacity: 1; transform: translateY(0px) scale(1); } }
-@keyframes hiraOrbDriftA { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(70px, -50px) scale(1.15); } }
-@keyframes hiraOrbDriftB { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-70px, 50px) scale(1.15); } }
-@keyframes hiraImgFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-#hira-top-progress { position: fixed; top: 0; left: 0; height: 4px; width: 0%; background: linear-gradient(90deg, #e07a16, #ec4899, #2a9d8f); z-index: 999999; pointer-events: none; }
-.hira-bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.hira-bg-orbs .orb-a { position: absolute; top: 15%; left: 6%; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(224,122,22,0.22), transparent 70%); filter: blur(28px); animation: hiraOrbDriftA 9s ease-in-out infinite; }
-.hira-bg-orbs .orb-b { position: absolute; bottom: 12%; right: 6%; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(42,157,143,0.22), transparent 70%); filter: blur(30px); animation: hiraOrbDriftB 11s ease-in-out infinite; }
-.hira-marquee-bar { width: 100%; overflow: hidden; background: linear-gradient(90deg, rgba(224,122,22,0.14), rgba(42,157,143,0.14)); border-top: 1px solid rgba(224,122,22,0.35); border-bottom: 1px solid rgba(42,157,143,0.35); padding: 10px 0; position: relative; z-index: 30; margin-top: 72px; }
-.hira-marquee-track { display: flex; width: max-content; animation: hiraMarqueeRun 18s linear infinite; }
-.hira-marquee-bar:hover .hira-marquee-track { animation-play-state: paused; }
-.hira-marquee-bar span { font-size: 13px; font-weight: 800; letter-spacing: 2px; padding: 0 26px; color: #e07a16; white-space: nowrap; }
-html.dark-theme .hira-marquee-bar span { color: #38bdf8; }
-.glass-panel { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease !important; }
-.glass-panel:hover { filter: drop-shadow(0 14px 26px rgba(224, 122, 22, 0.32)) !important; }
-img { animation: hiraImgFloat 4s ease-in-out infinite !important; }
+.hira-reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.hira-reveal-item.hira-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.glass-panel {
+  position: relative;
+  background-image: radial-gradient(280px circle at var(--mx, -500px) var(--my, -500px), rgba(56, 189, 248, 0.14), rgba(224, 122, 22, 0.08) 45%, transparent 80%) !important;
+}
+.glass-panel:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(56, 189, 248, 0.38) !important;
+}
+a, button {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, box-shadow 0.22s ease !important;
+}
+a:hover, button:hover {
+  transform: translateY(-2px);
+}
