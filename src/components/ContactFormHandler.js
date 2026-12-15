@@ -29,7 +29,7 @@ export default function ContactFormHandler() {
           banner.style.cssText = "margin-top:16px;padding:14px 18px;border-radius:10px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.55);color:#10b981;font-weight:600;font-size:14px;text-align:center;animation:hiraKineticEnter 0.4s ease both;";
           form.appendChild(banner);
         }
-        banner.innerHTML = "✓ Shukriya! Aapka message successfully save aur send ho gaya hai.";
+        banner.innerHTML = "✓ Thank you! Your message has been sent and saved successfully.";
         form.reset();
         if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
         setTimeout(() => { if (banner) banner.remove(); }, 6000);
