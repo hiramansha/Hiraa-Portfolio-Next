@@ -803,3 +803,7 @@ main { animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .service-card:hover, .project-card:hover, .skill-card:hover, .stat-card:hover, .cert-card:hover, .info-card:hover { transform: translateY(-6px) scale(1.012); }
 .reveal-anim { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .reveal-anim.is-visible { opacity: 1; transform: translateY(0); }
+
+/* HEADER_CLEARANCE_FIX */
+main { padding-top: 110px !important; }
+@media (max-width: 768px) { main { padding-top: 95px !important; } }
