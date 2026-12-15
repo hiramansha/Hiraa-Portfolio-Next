@@ -6,10 +6,19 @@ export default function Navbar() {
   const pathname = usePathname();
   const hRef = useRef(null);
 
-  const setTheme = (mode) => {
+  const applyBothThemes = (mode) => {
     const isLight = mode === "light";
-    document.documentElement.classList.toggle("light", isLight);
-    document.body.classList.toggle("light", isLight);
+    const targets = [document.documentElement, document.body];
+    targets.forEach((el) => {
+      el.classList.toggle("light", isLight);
+      el.classList.toggle("light-mode", isLight);
+      el.classList.toggle("light-theme", isLight);
+      el.classList.toggle("dark", !isLight);
+      el.classList.toggle("dark-mode", !isLight);
+      el.classList.toggle("dark-theme", !isLight);
+      el.setAttribute("data-theme", isLight ? "light" : "dark");
+    });
+    localStorage.setItem("theme", mode);
     localStorage.setItem("hira_theme", mode);
     const h = hRef.current;
     if (h) {
@@ -29,8 +38,8 @@ export default function Navbar() {
       if (href === pathname) a.classList.add("active");
       else if (href && href.startsWith("/") && !href.endsWith(".pdf")) a.classList.remove("active");
     });
-    const saved = localStorage.getItem("hira_theme");
-    setTheme(saved === "light" ? "light" : "dark");
+    const saved = localStorage.getItem("hira_theme") || localStorage.getItem("theme");
+    applyBothThemes(saved === "light" ? "light" : "dark");
     const old = document.getElementById("orig-site-js");
     if (old) old.remove();
     const s = document.createElement("script");
@@ -44,8 +53,8 @@ export default function Navbar() {
     if (btn) {
       e.preventDefault();
       e.stopPropagation();
-      const isLight = document.body.classList.contains("light");
-      setTheme(isLight ? "dark" : "light");
+      const current = document.documentElement.getAttribute("data-theme") === "light" || document.body.classList.contains("light") || document.body.classList.contains("light-mode");
+      applyBothThemes(current ? "dark" : "light");
       return;
     }
     const menuBtn = e.target.closest("#menuToggle, #menu-toggle, .menu-toggle, .hamburger");
