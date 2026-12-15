@@ -221,3 +221,33 @@ function showToast(msg) {
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", runPageEffects);
   else runPageEffects();
 })();
+
+;(function(){
+  function fillAllCompetencyBars(){
+    document.querySelectorAll("*").forEach(function(el){
+      if(el.children.length === 0 && /^\s*(90|92|85|88|\d{1,3})%\s*$/.test(el.textContent)){
+        var pct = el.textContent.trim();
+        var card = el.parentElement && el.parentElement.parentElement ? el.parentElement.parentElement : el.parentElement;
+        if(card){
+          var allDivs = Array.from(card.querySelectorAll("div, span"));
+          var innerBar = allDivs.find(function(d){ return d !== el && d.children.length === 0 && d.textContent.trim() === ""; });
+          if(innerBar){
+            innerBar.style.transition = "width 1.1s cubic-bezier(0.22, 1, 0.36, 1)";
+            innerBar.style.width = pct;
+            innerBar.style.setProperty("--width", pct);
+            innerBar.style.setProperty("--percent", pct);
+            if(innerBar.parentElement){
+              innerBar.parentElement.style.setProperty("--width", pct);
+              innerBar.parentElement.style.setProperty("--percent", pct);
+            }
+          }
+        }
+      }
+    });
+  }
+  window.__fillBars = fillAllCompetencyBars;
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", fillAllCompetencyBars);
+  else fillAllCompetencyBars();
+  setTimeout(fillAllCompetencyBars, 150);
+  setTimeout(fillAllCompetencyBars, 500);
+})();

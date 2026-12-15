@@ -55,7 +55,7 @@ export default function Navbar() {
     s.src = "/script.js?v=" + Date.now();
     document.body.appendChild(s);
     const t = setTimeout(() => {
-      if (typeof window.__runHiraEffects === "function") window.__runHiraEffects();
+      if (typeof window.__runHiraEffects === "function") window.__runHiraEffects(); if (typeof window.__fillBars === "function") window.__fillBars();
     }, 80);
     return () => clearTimeout(t);
   }, [pathname]);
