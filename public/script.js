@@ -1,3 +1,5 @@
+/* DEFAULT_DARK_FIX */
+try{if(!sessionStorage.getItem("theme_initialized")){localStorage.removeItem("theme");document.body.classList.remove("light");sessionStorage.setItem("theme_initialized","1");}}catch(e){}
 window.__runOrigScript = function() {
 // 1. Instant Theme Sync (No White Flash)
 (function applySavedTheme() {
