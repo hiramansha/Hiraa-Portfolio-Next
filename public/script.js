@@ -1,37 +1,14 @@
-// 1. Instant Theme Sync (No White Flash)
-(function applySavedTheme() {
-  const saved = localStorage.getItem('portfolioTheme');
-  // Default dark theme unless user explicitly selects light
-  if (saved !== 'light') {
-    document.documentElement.classList.add('dark-theme');
-    if (document.body) document.body.classList.add('light-mode');
   } else {
-    document.documentElement.classList.remove('dark-theme');
-    if (document.body) document.body.classList.remove('light-mode');
   }
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
   const htmlEl = document.documentElement;
   const bodyEl = document.body;
-  const themeBtn = document.getElementById('themeToggle');
-  const themeIcon = document.getElementById('themeIcon');
 
-  function syncThemeUI() {
-    const isDark = htmlEl.classList.contains('dark-theme');
-    bodyEl.classList.toggle('light-mode', isDark);
-    if (themeIcon) {
-      themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
     }
   }
-  syncThemeUI();
 
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const willBeDark = !htmlEl.classList.contains('dark-theme');
-      htmlEl.classList.toggle('dark-theme', willBeDark);
-      localStorage.setItem('portfolioTheme', willBeDark ? 'dark' : 'light');
-      syncThemeUI();
     });
   }
 
