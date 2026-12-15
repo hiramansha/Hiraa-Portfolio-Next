@@ -205,3 +205,27 @@ function showToast(msg) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
+
+;(function(){
+  function initAnimations(){
+    const targets = document.querySelectorAll("section, .service-card, .project-card, .skill-card, .stat-card, .timeline-item, .cert-card, .info-card, .contact-form, .hero-content, .hero-visual");
+    targets.forEach((el, i) => {
+      if (!el.classList.contains("reveal-anim")) {
+        el.classList.add("reveal-anim");
+        el.style.transitionDelay = ((i % 4) * 65) + "ms";
+      }
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    targets.forEach((el) => io.observe(el));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAnimations);
+  else initAnimations();
+  new MutationObserver(() => initAnimations()).observe(document.body, { childList: true, subtree: true });
+})();
