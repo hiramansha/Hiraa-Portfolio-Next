@@ -14,18 +14,29 @@ export default function ProjectsEnricher(){
         cards = Array.from(document.querySelectorAll("article, .glass-panel")).filter((el) => !el.closest("header, nav, footer"));
       }
       const host = cards[0]?.parentElement || document.querySelector("#projects, .projects-section, .projects-grid, main") || document.body;
+      host.style.display = "grid";
+      host.style.gridTemplateColumns = "repeat(auto-fit, minmax(290px, 1fr))";
+      host.style.gap = "24px";
       if (isProjPage) {
+        document.querySelectorAll(".hm-generated-project").forEach((n) => n.remove());
+        cards = Array.from(document.querySelectorAll(".project-card, .card, article.project, [data-project], article, .glass-panel")).filter((el) => !el.closest("header, nav, footer") && !el.classList.contains("hm-generated-project"));
         for (let i = cards.length; i < ALL_HIRA_PROJECTS.length; i++) {
           const p = ALL_HIRA_PROJECTS[i];
           const art = document.createElement("article");
           art.className = "project-card card glass-panel hm-generated-project";
-          art.innerHTML = `<h3>${p.title}</h3><p>${p.desc}</p>`;
+          art.style.display = "block";
+          art.style.opacity = "1";
+          art.style.visibility = "visible";
+          art.innerHTML = `<h3 style="margin-top:0">${p.title}</h3><p>${p.desc}</p>`;
           host.appendChild(art);
           cards.push(art);
         }
       }
       cards.slice(0, ALL_HIRA_PROJECTS.length).forEach((card, idx) => {
         const p = ALL_HIRA_PROJECTS[idx];
+        card.style.display = "block";
+        card.style.opacity = "1";
+        card.style.visibility = "visible";
         if (card.classList.contains("hm-generated-project")) {
           const h = card.querySelector("h1, h2, h3, h4");
           const descEl = card.querySelector("p");
@@ -38,6 +49,9 @@ export default function ProjectsEnricher(){
           meta.className = "hm-project-meta-block";
           card.appendChild(meta);
         }
+        meta.style.display = "flex";
+        meta.style.opacity = "1";
+        meta.style.visibility = "visible";
         const backendBtn = p.backend ? `<a class="hm-proj-btn secondary" href="${p.backend}" target="_blank" rel="noreferrer">Backend API ↗</a>` : "";
         meta.innerHTML = `
           <div class="hm-project-role"><strong>What I did:</strong> ${p.role}</div>
@@ -51,8 +65,9 @@ export default function ProjectsEnricher(){
       });
     };
     run();
-    const t = setTimeout(run, 150);
-    return () => clearTimeout(t);
+    const t1 = setTimeout(run, 150);
+    const t2 = setTimeout(run, 500);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [pathname]);
   return null;
 }
