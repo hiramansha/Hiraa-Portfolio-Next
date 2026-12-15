@@ -365,3 +365,27 @@ function showToast(msg) {
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", runMovingAnimations);
   else runMovingAnimations();
 })();
+
+;(function(){
+  if(!document.getElementById("hira-scroll-bar")){
+    var sb=document.createElement("div");sb.id="hira-scroll-bar";document.body.appendChild(sb);
+    window.addEventListener("scroll",function(){var h=document.documentElement;sb.style.width=((h.scrollTop/((h.scrollHeight-h.clientHeight)||1))*100)+"%";},{passive:true});
+  }
+  function injectTickerAndMotion(){
+    var oldCanvas=document.getElementById("hira-particles");if(oldCanvas)oldCanvas.remove();
+    var firstSec=document.querySelector("section");
+    if(firstSec && !document.getElementById("hira-kinetic-ticker")){
+      var t=document.createElement("div");t.id="hira-kinetic-ticker";
+      var row="<span>✦ FULL-STACK WEB DEVELOPMENT</span><span>✦ UI/UX & GRAPHIC DESIGN</span><span>✦ NEXT.JS & REACT</span><span>✦ C++ / JAVA / PYTHON</span><span>✦ CREATIVE PROBLEM SOLVING</span>";
+      t.innerHTML="<div class=\"ticker-track\">"+row+row+"</div>";
+      firstSec.insertAdjacentElement("afterend",t);
+    }
+    document.querySelectorAll("section, .glass-panel").forEach(function(el,idx){
+      el.style.animation="none";void el.offsetWidth;
+      el.style.animationDelay=((idx%6)*65)+"ms";el.style.animation="";
+    });
+  }
+  window.__runHiraEffects=injectTickerAndMotion;
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",injectTickerAndMotion);
+  else injectTickerAndMotion();
+})();
