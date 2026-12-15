@@ -804,3 +804,7 @@ body { padding-top: 96px !important; }
 .hira-reveal.is-in { opacity: 1; transform: translateY(0); }
 .service-card, .project-card, .skill-card, .competency-card, .stat-card, .cert-card, .info-card { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease !important; }
 .service-card:hover, .project-card:hover, .skill-card:hover, .competency-card:hover, .stat-card:hover, .cert-card:hover, .info-card:hover { transform: translateY(-6px) !important; }
+
+/* HIRA_BAR_KEYFRAME */
+@keyframes hiraFillBar { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+.bar-fill { animation: hiraFillBar 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
