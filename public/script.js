@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncThemeUI();
 
   if (themeBtn) {
-    themeBtn.dataset.oldClick&&addEventListener('click', () => {
+    themeBtn.addEventListener('click', () => {
       const willBeDark = !htmlEl.classList.contains('dark-theme');
       htmlEl.classList.toggle('dark-theme', willBeDark);
       localStorage.setItem('portfolioTheme', willBeDark ? 'dark' : 'light');
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileToggle = document.getElementById('mobileToggle');
   const navLinks = document.getElementById('navLinks');
   if (mobileToggle && navLinks) {
-    mobileToggle.dataset.oldClick&&addEventListener('click', () => {
+    mobileToggle.addEventListener('click', () => {
       navLinks.classList.toggle('open');
     });
   }
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 7. Project Category Filter Tabs
   document.querySelectorAll('.filter-btn').forEach((btn) => {
-    btn.dataset.oldClick&&addEventListener('click', () => {
+    btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       const filter = btn.dataset.filter;
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 8. FAQ Accordion
   document.querySelectorAll('.faq-q').forEach((btn) => {
-    btn.dataset.oldClick&&addEventListener('click', () => {
+    btn.addEventListener('click', () => {
       const item = btn.parentElement;
       const isOpen = item.classList.contains('open');
       document.querySelectorAll('.faq-item').forEach((i) => {
