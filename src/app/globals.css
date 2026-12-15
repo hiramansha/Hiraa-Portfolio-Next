@@ -875,27 +875,45 @@ header ~ div img, .hero-img, .profile-img {
 }
 
 
+
 /* HIRA_FINAL_ANIMATIONS */
-.hira-reveal-item {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+@keyframes hiraKineticEnter {
+  0% { opacity: 0; transform: translateY(36px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
 }
-.hira-reveal-item.hira-in {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes hiraKineticFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes hiraPulseBorder {
+  0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,0.18), 0 0 0 1px rgba(224,122,22,0.28); }
+  50% { box-shadow: 0 16px 36px rgba(0,0,0,0.24), 0 0 18px rgba(56,189,248,0.34); }
+}
+#hira-kinetic-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #e07a16, #ec4899, #38bdf8);
+  z-index: 999999;
+  pointer-events: none;
+  transition: width 0.08s linear;
 }
 .glass-panel {
-  position: relative;
-  background-image: radial-gradient(280px circle at var(--mx, -500px) var(--my, -500px), rgba(56, 189, 248, 0.14), rgba(224, 122, 22, 0.08) 45%, transparent 80%) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+  background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.24), rgba(224, 122, 22, 0.14) 45%, transparent 78%) !important;
+  animation: hiraPulseBorder 4s ease-in-out infinite;
 }
 .glass-panel:hover {
-  transform: translateY(-5px) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(56, 189, 248, 0.38) !important;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.32), 0 0 26px rgba(56, 189, 248, 0.45) !important;
+}
+img {
+  animation: hiraKineticFloat 3.8s ease-in-out infinite !important;
 }
 a, button {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, box-shadow 0.22s ease !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
 }
 a:hover, button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.03) !important;
+  box-shadow: 0 8px 22px rgba(224, 122, 22, 0.32) !important;
 }
