@@ -6,27 +6,16 @@ export default function Navbar() {
   const pathname = usePathname();
   const hRef = useRef(null);
 
-  const applyBothThemes = (mode) => {
-    const isLight = mode === "light";
-    const targets = [document.documentElement, document.body];
-    targets.forEach((el) => {
-      el.classList.toggle("light", isLight);
-      el.classList.toggle("light-mode", isLight);
-      el.classList.toggle("light-theme", isLight);
-      el.classList.toggle("dark", !isLight);
-      el.classList.toggle("dark-mode", !isLight);
-      el.classList.toggle("dark-theme", !isLight);
-      el.setAttribute("data-theme", isLight ? "light" : "dark");
-    });
-    localStorage.setItem("theme", mode);
-    localStorage.setItem("hira_theme", mode);
+  const applyExactOriginalTheme = (isDark) => {
+    const htmlEl = document.documentElement;
+    const bodyEl = document.body;
+    htmlEl.classList.toggle("dark-theme", isDark);
+    bodyEl.classList.toggle("light-mode", isDark);
+    localStorage.setItem("portfolioTheme", isDark ? "dark" : "light");
     const h = hRef.current;
     if (h) {
-      const btn = h.querySelector("button[id*=theme i], button[class*=theme i], button[aria-label*=theme i], #themeToggle, #theme-toggle, .theme-toggle");
-      if (btn) {
-        const icon = btn.querySelector("i");
-        if (icon) icon.className = isLight ? "fas fa-moon" : "fas fa-sun";
-      }
+      const icon = h.querySelector("#themeIcon, #themeToggle i, .theme-toggle i");
+      if (icon) icon.className = isDark ? "fas fa-sun" : "fas fa-moon";
     }
   };
 
@@ -38,8 +27,8 @@ export default function Navbar() {
       if (href === pathname) a.classList.add("active");
       else if (href && href.startsWith("/") && !href.endsWith(".pdf")) a.classList.remove("active");
     });
-    const saved = localStorage.getItem("hira_theme") || localStorage.getItem("theme");
-    applyBothThemes(saved === "light" ? "light" : "dark");
+    const saved = localStorage.getItem("portfolioTheme");
+    applyExactOriginalTheme(saved !== "light");
     const old = document.getElementById("orig-site-js");
     if (old) old.remove();
     const s = document.createElement("script");
@@ -49,12 +38,12 @@ export default function Navbar() {
   }, [pathname]);
 
   const handleHeaderClick = (e) => {
-    const btn = e.target.closest("button[id*=theme i], button[class*=theme i], button[aria-label*=theme i], #themeToggle, #theme-toggle, .theme-toggle");
+    const btn = e.target.closest("#themeToggle, #theme-toggle, .theme-toggle, button[aria-label*=theme i]");
     if (btn) {
       e.preventDefault();
       e.stopPropagation();
-      const current = document.documentElement.getAttribute("data-theme") === "light" || document.body.classList.contains("light") || document.body.classList.contains("light-mode");
-      applyBothThemes(current ? "dark" : "light");
+      const willBeDark = !document.documentElement.classList.contains("dark-theme");
+      applyExactOriginalTheme(willBeDark);
       return;
     }
     const menuBtn = e.target.closest("#menuToggle, #menu-toggle, .menu-toggle, .hamburger");
