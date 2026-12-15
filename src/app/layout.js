@@ -1,5 +1,6 @@
 import "./globals.css";
 import HiraAnimations from "../components/HiraAnimations";
+import ContactFormHandler from "../components/ContactFormHandler";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Script from "next/script";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
       <body>
         <Navbar />
         <HiraAnimations />
+        <ContactFormHandler />
         <main>{children}</main>
         <Footer />
               <Script src="/script.js" strategy="afterInteractive" />
