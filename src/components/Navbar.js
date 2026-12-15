@@ -29,7 +29,7 @@ export default function Navbar() {
       e.preventDefault();
       if (href !== window.location.pathname) {
         router.push(href);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo(0, 0);
       }
       const navMenu = hRef.current && hRef.current.querySelector(".nav-links, .nav-menu, nav ul");
       if (navMenu) navMenu.classList.remove("active");

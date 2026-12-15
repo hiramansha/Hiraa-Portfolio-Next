@@ -808,3 +808,9 @@ body { padding-top: 96px !important; }
 /* HIRA_BAR_KEYFRAME */
 @keyframes hiraFillBar { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
 .bar-fill { animation: hiraFillBar 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* HIRA_BAR_FORCE_FILL */
+.bar-fill[data-width="90%"] { width: 90% !important; }
+.bar-fill[data-width="92%"] { width: 92% !important; }
+.bar-fill[data-width="85%"] { width: 85% !important; }
+.bar-fill[data-width="88%"] { width: 88% !important; }
