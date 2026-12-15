@@ -4,50 +4,31 @@ import { usePathname } from "next/navigation";
 export default function HiraAnimations() {
   const pathname = usePathname();
   useEffect(() => {
-    const onScroll = () => {
-      const bar = document.getElementById("hira-kinetic-progress");
-      const h = document.documentElement;
-      if (bar) bar.style.width = ((h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1)) * 100) + "%";
-      const vh = window.innerHeight;
-      document.querySelectorAll(".glass-panel").forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const center = rect.top + rect.height / 2;
-        const dist = Math.min(Math.abs(center - vh / 2) / (vh * 0.85), 1);
-        if (!el.matches(":hover")) {
-          const scale = (1 - dist * 0.045).toFixed(3);
-          const ty = (dist * 14).toFixed(1);
-          el.style.transform = "translateY(" + ty + "px) scale(" + scale + ")";
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const fillBars = () => {
+      document.querySelectorAll("[data-width], [data-percent], [data-progress], .skill-progress, .progress-fill, .bar-fill, .skill-bar-fill").forEach((bar) => {
+        const val = bar.getAttribute("data-width") || bar.getAttribute("data-percent") || bar.getAttribute("data-progress") || bar.style.width;
+        if (val) bar.style.width = String(val).includes("%") ? val : val + "%";
+      });
+      document.querySelectorAll(".glass-panel, section, div").forEach((box) => {
+        const txt = box.textContent || "";
+        const m = txt.match(/\b(7[5-9]|8[0-9]|9[0-9]|100)%\b/);
+        if (m && box.children.length <= 4) {
+          const inner = box.querySelector("div > div, span > span");
+          if (inner && inner.offsetHeight <= 24 && inner.parentElement && inner.parentElement.offsetWidth > 80) {
+            inner.style.width = m[1] + "%";
+            inner.style.background = "linear-gradient(90deg, #e07a16, #2a9d8f)";
+          }
         }
       });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    fillBars();
+    const t = setTimeout(fillBars, 120);
+    return () => clearTimeout(t);
   }, [pathname]);
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll(".glass-panel, h1, h2"));
-    els.forEach((el, idx) => {
-      el.style.animation = "none";
-      void el.offsetWidth;
-      el.style.animation = "hiraKineticEnter 0.75s cubic-bezier(0.16, 1, 0.3, 1) " + ((idx % 6) * 75) + "ms both";
-    });
-    document.querySelectorAll(".glass-panel").forEach((card) => {
-      if (card.dataset.kBound) return;
-      card.dataset.kBound = "1";
-      card.addEventListener("mousemove", (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
-        const rx = ((0.5 - y) * 10).toFixed(2);
-        const ry = ((x - 0.5) * 10).toFixed(2);
-        card.style.transform = "perspective(750px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-8px) scale(1.025)";
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-  }, [pathname]);
-  return <div id="hira-kinetic-progress" />;
+  return null;
 }

@@ -1,3 +1,21 @@
+import Link from "next/link";
 export default function Footer() {
-  return <footer suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "\r\n    <div class=\"container\">\r\n      <div class=\"footer-grid\">\r\n        <div class=\"footer-col\">\r\n          <a href=\"/\" class=\"logo\" style=\"margin-bottom:12px;\"><span class=\"logo-mark\">HM</span> Hira<span>.dev</span></a>\r\n          <p style=\"font-size:13.5px;margin-bottom:14px;\">Software Engineering student at PTUT Lahore &amp; Full-Stack Web Developer building fast, scalable, and responsive digital solutions.</p>\r\n          <div class=\"social-row\">\r\n            <a href=\"https://github.com/hiramansha\" target=\"_blank\" class=\"social-icon\" title=\"GitHub\"><i class=\"fab fa-github\"></i></a>\r\n            <a href=\"https://www.linkedin.com/in/Hira-mansha\" target=\"_blank\" class=\"social-icon\" title=\"LinkedIn\"><i class=\"fab fa-linkedin-in\"></i></a>\r\n            <a href=\"mailto:hiramansha527@gmail.com\" class=\"social-icon\" title=\"Email\"><i class=\"fas fa-envelope\"></i></a>\r\n            <a href=\"https://wa.me/923055767049\" target=\"_blank\" class=\"social-icon\" title=\"WhatsApp\"><i class=\"fab fa-whatsapp\"></i></a>\r\n          </div>\r\n        </div>\r\n\r\n        <div class=\"footer-col\">\r\n          <h4>Pages</h4>\r\n          <ul>\r\n            <li><a href=\"/\">Home</a></li>\r\n            <li><a href=\"/about\">About</a></li>\r\n            <li><a href=\"/skills\">Skills</a></li>\r\n            <li><a href=\"/projects\">Projects</a></li>\r\n            <li><a href=\"/contact\">Contact</a></li>\r\n          </ul>\r\n        </div>\r\n\r\n        <div class=\"footer-col\">\r\n          <h4>Services</h4>\r\n          <ul>\r\n            <li><a href=\"/about\">Web App Development</a></li>\r\n            <li><a href=\"/about\">API &amp; Backend Systems</a></li>\r\n            <li><a href=\"/about\">Database &amp; Cloud</a></li>\r\n            <li><a href=\"/about\">UI / UX Design</a></li>\r\n          </ul>\r\n        </div>\r\n\r\n        <div class=\"footer-col\">\r\n          <h4>Get in touch</h4>\r\n          <ul>\r\n            <li><a href=\"mailto:hiramansha527@gmail.com\"><i class=\"fas fa-envelope\"></i> hiramansha527@gmail.com</a></li>\r\n            <li><a href=\"tel:+923055767049\"><i class=\"fas fa-phone\"></i> +92 305 5767049</a></li>\r\n            <li><i class=\"fas fa-map-marker-alt\"></i> Johar Town, Lahore</li>\r\n            <li><a href=\"Hira_Mansha_Resume.pdf\" download><i class=\"fas fa-download\"></i> Download CV</a></li>\r\n          </ul>\r\n        </div>\r\n      </div>\r\n\r\n      <div class=\"footer-bottom\">\r\n        <span>© 2026 Hira Mansha. All rights reserved.</span>\r\n        <span>Built with HTML, CSS, JS &amp; Cloudflare D1 ♥</span>\r\n      </div>\r\n    </div>\r\n  " }} />;
+  return (
+    <footer className="hira-main-footer">
+      <div className="hira-footer-inner">
+        <div>
+          <strong>Hira Mansha</strong>
+          <p>Full-Stack Web Developer & UI/UX Designer</p>
+        </div>
+        <div className="hira-footer-links">
+          <Link href="/">Home</Link>
+          <Link href="/about">About</Link>
+          <Link href="/skills">Skills</Link>
+          <Link href="/projects">Projects</Link>
+          <Link href="/contact">Contact</Link>
+        </div>
+        <div className="hira-footer-copy">© 2026 Hira Mansha. All rights reserved.</div>
+      </div>
+    </footer>
+  );
 }

@@ -876,44 +876,147 @@ header ~ div img, .hero-img, .profile-img {
 
 
 
+
+
 /* HIRA_FINAL_ANIMATIONS */
-@keyframes hiraKineticEnter {
-  0% { opacity: 0; transform: translateY(36px) scale(0.94); }
-  100% { opacity: 1; transform: translateY(0px) scale(1); }
+html, body {
+  scroll-behavior: auto !important;
 }
-@keyframes hiraKineticFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
+.hira-main-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 9999 !important;
+  width: 100% !important;
+  background: rgba(15, 23, 42, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
-@keyframes hiraPulseBorder {
-  0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,0.18), 0 0 0 1px rgba(224,122,22,0.28); }
-  50% { box-shadow: 0 16px 36px rgba(0,0,0,0.24), 0 0 18px rgba(56,189,248,0.34); }
+html:not(.dark-theme) .hira-main-header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
 }
-#hira-kinetic-progress {
-  position: fixed;
-  top: 0; left: 0;
-  height: 3.5px;
-  width: 0%;
-  background: linear-gradient(90deg, #e07a16, #ec4899, #38bdf8);
-  z-index: 999999;
-  pointer-events: none;
-  transition: width 0.08s linear;
+.hira-nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
-.glass-panel {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
-  background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.24), rgba(224, 122, 22, 0.14) 45%, transparent 78%) !important;
-  animation: hiraPulseBorder 4s ease-in-out infinite;
+.hira-brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: #e07a16 !important;
+  text-decoration: none !important;
 }
-.glass-panel:hover {
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.32), 0 0 26px rgba(56, 189, 248, 0.45) !important;
+.hira-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
-img {
-  animation: hiraKineticFloat 3.8s ease-in-out infinite !important;
+.hira-nav-links a {
+  color: #f8fafc !important;
+  text-decoration: none !important;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 10px;
+  border-radius: 8px;
 }
-a, button {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+html:not(.dark-theme) .hira-nav-links a {
+  color: #0f172a !important;
 }
-a:hover, button:hover {
-  transform: translateY(-3px) scale(1.03) !important;
-  box-shadow: 0 8px 22px rgba(224, 122, 22, 0.32) !important;
+.hira-nav-links a.active, .hira-nav-links a:hover {
+  color: #e07a16 !important;
+  background: rgba(224, 122, 22, 0.12);
+}
+.hira-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hira-theme-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 122, 22, 0.45);
+  background: rgba(224, 122, 22, 0.14);
+  color: #f8fafc !important;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+html:not(.dark-theme) .hira-theme-btn {
+  color: #0f172a !important;
+}
+.hira-menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: inherit;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .hira-menu-btn { display: inline-block; }
+  .hira-nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; background: #0f172a; padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  html:not(.dark-theme) .hira-nav-links { background: #ffffff; }
+  .hira-nav-links.open { display: flex; }
+}
+.hira-main-footer {
+  width: 100% !important;
+  margin-top: 64px !important;
+  padding: 32px 24px !important;
+  background: rgba(15, 23, 42, 0.92) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #cbd5e1 !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+html:not(.dark-theme) .hira-main-footer {
+  background: #f8fafc !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  color: #334155 !important;
+}
+.hira-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.hira-footer-inner strong {
+  color: #e07a16;
+  font-size: 18px;
+}
+.hira-footer-inner p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+.hira-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.hira-footer-links a {
+  color: inherit !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hira-footer-links a:hover {
+  color: #e07a16 !important;
+}
+.hira-footer-copy {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.skill-progress, .progress-fill, .bar-fill, .skill-bar-fill {
+  background: linear-gradient(90deg, #e07a16, #2a9d8f) !important;
+  min-height: 8px !important;
+  border-radius: 999px !important;
 }
