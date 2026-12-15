@@ -9,7 +9,13 @@ export default function Footer(){
             <div className="hm-footer-logo-row">
               <span className="hm-hex-badge" aria-hidden="true">
                 <svg viewBox="0 0 44 48" width="38" height="42">
-                  <polygon points="22,2 42,13.5 42,36.5 22,48 2,36.5 2,13.5" fill="#d9822b" fillOpacity="0.22" stroke="#d9822b" strokeWidth="2" />
+                  <defs>
+                    <linearGradient id="hmHexGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#d9822b" stopOpacity="0.35" />
+                      <stop offset="100%" stopColor="#2a9d8f" stopOpacity="0.28" />
+                    </linearGradient>
+                  </defs>
+                  <polygon points="22,2 42,13.5 42,36.5 22,48 2,36.5 2,13.5" fill="url(#hmHexGrad)" stroke="#d9822b" strokeWidth="1.8" />
                   <text x="22" y="29" textAnchor="middle" fill="#c9721e" fontSize="13" fontWeight="800" fontFamily="sans-serif">HM</text>
                 </svg>
               </span>
