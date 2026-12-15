@@ -1038,3 +1038,52 @@ html.dark-theme .hm-footer-bottom {
   .hm-footer-grid { grid-template-columns: 1fr; }
   .hm-footer-bottom { flex-direction: column; align-items: flex-start; }
 }
+
+/* HIRA_PROJECTS_POLISH */
+.hm-project-meta-block {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hm-project-role {
+  font-size: 13.5px;
+  line-height: 1.55;
+  opacity: 0.92;
+}
+.hm-stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hm-stack-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(224, 122, 22, 0.14);
+  border: 1px solid rgba(224, 122, 22, 0.35);
+}
+.hm-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.hm-proj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  background: #e07a16;
+  color: #ffffff !important;
+}
+.hm-proj-btn.secondary {
+  background: transparent;
+  color: inherit !important;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+}

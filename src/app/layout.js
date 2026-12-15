@@ -2,6 +2,7 @@ import "./globals.css";
 import HiraAnimations from "../components/HiraAnimations";
 import ContactFormHandler from "../components/ContactFormHandler";
 import Navbar from "../components/Navbar";
+import ProjectsEnricher from "../components/ProjectsEnricher";
 import Footer from "../components/Footer";
 import Script from "next/script";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
       <body>
         <Navbar />
         <HiraAnimations />
+        <ProjectsEnricher />
         <ContactFormHandler />
         <main>{children}</main>
         <Footer />
