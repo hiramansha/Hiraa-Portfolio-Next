@@ -313,3 +313,55 @@ function showToast(msg) {
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", initInteractivePortfolio);
   else initInteractivePortfolio();
 })();
+
+;(function(){
+  if(!document.getElementById("hira-ambient-orbs")){
+    var orbs = document.createElement("div");
+    orbs.id = "hira-ambient-orbs";
+    orbs.innerHTML = "<div class=\"orb-1\"></div><div class=\"orb-2\"></div>";
+    document.body.appendChild(orbs);
+  }
+  if(!document.getElementById("hira-scroll-bar")){
+    var sb = document.createElement("div");
+    sb.id = "hira-scroll-bar";
+    document.body.appendChild(sb);
+    window.addEventListener("scroll", function(){
+      var h = document.documentElement;
+      sb.style.width = ((h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1)) * 100) + "%";
+    }, { passive: true });
+  }
+  if(!document.getElementById("hira-cursor-glow")){
+    var cg = document.createElement("div");
+    cg.id = "hira-cursor-glow";
+    document.body.appendChild(cg);
+    window.addEventListener("mousemove", function(e){
+      cg.style.left = e.clientX + "px";
+      cg.style.top = e.clientY + "px";
+    }, { passive: true });
+  }
+  function runMovingAnimations(){
+    var panels = document.querySelectorAll("main section, main .glass-panel");
+    panels.forEach(function(el, i){
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animationDelay = ((i % 6) * 80) + "ms";
+      el.style.animation = "";
+    });
+    document.querySelectorAll(".glass-panel").forEach(function(card){
+      if(card.dataset.hiraTilt) return;
+      card.dataset.hiraTilt = "1";
+      card.addEventListener("mousemove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(750px) rotateX(" + (-y * 8).toFixed(2) + "deg) rotateY(" + (x * 8).toFixed(2) + "deg) translateY(-7px) scale(1.015)";
+      });
+      card.addEventListener("mouseleave", function(){
+        card.style.transform = "";
+      });
+    });
+  }
+  window.__runHiraEffects = runMovingAnimations;
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", runMovingAnimations);
+  else runMovingAnimations();
+})();

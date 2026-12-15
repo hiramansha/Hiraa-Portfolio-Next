@@ -800,84 +800,92 @@ body { padding-top: 96px !important; }
 @media (max-width: 768px) { body { padding-top: 84px !important; } }
 
 
+
 /* HIRA_SPA_ANIMATIONS */
-@keyframes hiraPageEnter {
-  0% { opacity: 0; transform: translateY(18px); }
-  100% { opacity: 1; transform: translateY(0); }
+@keyframes hiraOrbFloat1 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(60px, -40px) scale(1.12); }
+  66% { transform: translate(-40px, 50px) scale(0.95); }
 }
-@keyframes hiraFloatSlow {
+@keyframes hiraOrbFloat2 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(-70px, 45px) scale(1.15); }
+  66% { transform: translate(50px, -55px) scale(0.92); }
+}
+@keyframes hiraCardFloat {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
+  50% { transform: translateY(-10px); }
 }
-@keyframes hiraGradientShift {
+@keyframes hiraSlideUpPop {
+  0% { opacity: 0; transform: translateY(45px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+@keyframes hiraGradientFlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+#hira-ambient-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+#hira-ambient-orbs .orb-1 {
+  position: absolute;
+  top: 12%; left: 8%;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,122,22,0.18) 0%, transparent 70%);
+  filter: blur(28px);
+  animation: hiraOrbFloat1 11s ease-in-out infinite;
+}
+#hira-ambient-orbs .orb-2 {
+  position: absolute;
+  bottom: 10%; right: 8%;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,157,143,0.18) 0%, transparent 70%);
+  filter: blur(30px);
+  animation: hiraOrbFloat2 13s ease-in-out infinite;
+}
 #hira-scroll-bar {
   position: fixed;
   top: 0; left: 0;
-  height: 3px;
+  height: 3.5px;
   width: 0%;
-  background: linear-gradient(90deg, #e07a16, #ec4899, #2a9d8f);
-  background-size: 200% 200%;
-  animation: hiraGradientShift 4s ease infinite;
+  background: linear-gradient(90deg, #e07a16, #ec4899, #2a9d8f, #e07a16);
+  background-size: 300% 300%;
+  animation: hiraGradientFlow 3s ease infinite;
   z-index: 100000;
   pointer-events: none;
-  transition: width 0.1s linear;
 }
 #hira-cursor-glow {
   position: fixed;
-  width: 340px; height: 340px;
+  width: 320px; height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(224,122,22,0.12) 0%, rgba(42,157,143,0.08) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(224,122,22,0.16) 0%, rgba(42,157,143,0.1) 45%, transparent 70%);
   pointer-events: none;
   transform: translate(-50%, -50%);
   z-index: 1;
-  transition: opacity 0.3s ease;
 }
-main {
-  animation: hiraPageEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+main section, main .glass-panel {
+  animation: hiraSlideUpPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.hira-reveal {
-  opacity: 0;
-  transform: translateY(32px) scale(0.97);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+main section:nth-child(1) .glass-panel:first-of-type {
+  animation: hiraSlideUpPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) both, hiraCardFloat 4.5s ease-in-out 0.8s infinite;
 }
-.hira-reveal.is-in {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+.glass-panel {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
 }
-.glass-panel, .service-card, .project-card, .skill-card, .competency-card, .stat-card, .cert-card, .info-card {
-  position: relative;
-  overflow: hidden;
-  transform-style: preserve-3d;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+.glass-panel:hover {
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.28), 0 0 22px rgba(224, 122, 22, 0.28) !important;
 }
-.glass-panel::after, .project-card::after, .service-card::after {
-  content: "";
-  position: absolute;
-  top: 0; left: -130%;
-  width: 65%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
-  transform: skewX(-22deg);
-  transition: left 0.75s ease;
-  pointer-events: none;
+header a[href$=".pdf"], button, .btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
 }
-.glass-panel:hover::after, .project-card:hover::after, .service-card:hover::after {
-  left: 145%;
-}
-.glass-panel:hover, .service-card:hover, .project-card:hover, .skill-card:hover, .competency-card:hover, .stat-card:hover, .cert-card:hover, .info-card:hover {
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(224, 122, 22, 0.45) !important;
-}
-.hero-visual, .hero-image, .profile-card {
-  animation: hiraFloatSlow 4.2s ease-in-out infinite;
-}
-.btn, .cta-btn, .cv-btn, header a[href$=".pdf"] {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
-}
-.btn:hover, .cta-btn:hover, .cv-btn:hover, header a[href$=".pdf"]:hover {
-  transform: translateY(-3px) scale(1.03) !important;
+header a[href$=".pdf"]:hover, button:hover, .btn:hover {
+  transform: translateY(-3px) scale(1.04) !important;
   box-shadow: 0 10px 24px rgba(224, 122, 22, 0.35) !important;
 }
