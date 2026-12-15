@@ -1,4 +1,5 @@
 import "./globals.css";
+import HiraAnimations from "../components/HiraAnimations";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Script from "next/script";
@@ -18,6 +19,7 @@ export default function RootLayout({ children }) {
       <script dangerouslySetInnerHTML={{ __html: `(function(){try{var s=localStorage.getItem("portfolioTheme");var d=(s!=="light");document.documentElement.classList.toggle("dark-theme",d);if(document.body){document.body.classList.toggle("light-mode",d);}else{document.addEventListener("DOMContentLoaded",function(){document.body.classList.toggle("light-mode",d);});}}catch(e){}})();` }} /></head>
       <body>
         <Navbar />
+        <HiraAnimations />
         <main>{children}</main>
         <Footer />
               <Script src="/script.js" strategy="afterInteractive" />
