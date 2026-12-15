@@ -11,7 +11,7 @@ export default function Navbar() {
     document.documentElement.classList.toggle("dark-theme", isDark);
     document.body.classList.toggle("light-mode", isDark);
     localStorage.setItem("portfolioTheme", isDark ? "dark" : "light");
-    document.documentElement.scrollTop = 0; document.body.scrollTop = 0; window.scrollTo({ top: 0, left: 0, behavior: "instant" }); const h = hRef.current;
+    document.documentElement.scrollTop = 0; document.body.scrollTop = 0; window.scrollTo({ top: 0, left: 0, behavior: "instant" }); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; window.scrollTo({ top: 0, left: 0, behavior: "instant" }); const h = hRef.current;
     if (h) {
       const icon = h.querySelector("#themeIcon, #themeToggle i, .theme-toggle i");
       if (icon) icon.className = isDark ? "fas fa-sun" : "fas fa-moon";
