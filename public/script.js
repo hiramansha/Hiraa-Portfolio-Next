@@ -251,3 +251,65 @@ function showToast(msg) {
   setTimeout(fillAllCompetencyBars, 150);
   setTimeout(fillAllCompetencyBars, 500);
 })();
+
+;(function(){
+  if(!document.getElementById("hira-scroll-bar")){
+    var sb = document.createElement("div");
+    sb.id = "hira-scroll-bar";
+    document.body.appendChild(sb);
+    window.addEventListener("scroll", function(){
+      var h = document.documentElement;
+      var pct = (h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1)) * 100;
+      sb.style.width = pct + "%";
+    }, { passive: true });
+  }
+  if(!document.getElementById("hira-cursor-glow")){
+    var cg = document.createElement("div");
+    cg.id = "hira-cursor-glow";
+    document.body.appendChild(cg);
+    window.addEventListener("mousemove", function(e){
+      cg.style.left = e.clientX + "px";
+      cg.style.top = e.clientY + "px";
+    }, { passive: true });
+  }
+  function initInteractivePortfolio(){
+    var mainEl = document.querySelector("main");
+    if(mainEl){
+      mainEl.style.animation = "none";
+      void mainEl.offsetWidth;
+      mainEl.style.animation = "hiraPageEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both";
+    }
+    var cards = document.querySelectorAll(".glass-panel, .service-card, .project-card, .skill-card, .competency-card, .stat-card, .cert-card, .info-card");
+    cards.forEach(function(card){
+      if(card.dataset.tiltBound) return;
+      card.dataset.tiltBound = "1";
+      card.addEventListener("mousemove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(800px) rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 7).toFixed(2) + "deg) translateY(-6px)";
+      });
+      card.addEventListener("mouseleave", function(){
+        card.style.transform = "";
+      });
+    });
+    var items = document.querySelectorAll("section > div, .glass-panel, .service-card, .project-card, .skill-card, .competency-card, .stat-card, .timeline-item, .cert-card, .info-card, .contact-form, .hero-content, .hero-visual");
+    items.forEach(function(el, idx){
+      el.classList.remove("is-in");
+      el.classList.add("hira-reveal");
+      el.style.transitionDelay = ((idx % 5) * 75) + "ms";
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+  window.__runHiraEffects = initInteractivePortfolio;
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", initInteractivePortfolio);
+  else initInteractivePortfolio();
+})();
