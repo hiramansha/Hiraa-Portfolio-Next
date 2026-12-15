@@ -389,3 +389,23 @@ function showToast(msg) {
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",injectTickerAndMotion);
   else injectTickerAndMotion();
 })();
+
+;(function(){
+  function mountVisibleMotion(){
+    var oldC=document.getElementById("hira-particles");if(oldC)oldC.remove();
+    var hdr=document.querySelector("header");
+    if(hdr && !document.getElementById("hira-kinetic-ticker")){
+      var t=document.createElement("div");t.id="hira-kinetic-ticker";
+      var row="<span>✦ FULL-STACK WEB DEVELOPMENT</span><span>✦ UI/UX & GRAPHIC DESIGN</span><span>✦ NEXT.JS & REACT</span><span>✦ C++ / JAVA / PYTHON</span><span>✦ CREATIVE PROBLEM SOLVING</span>";
+      t.innerHTML="<div class=\"ticker-track\">"+row+row+"</div>";
+      hdr.insertAdjacentElement("afterend",t);
+    }
+    document.querySelectorAll(".glass-panel").forEach(function(el,idx){
+      el.style.animationDelay=((idx%6)*85)+"ms";
+    });
+  }
+  window.__runHiraEffects=mountVisibleMotion;
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountVisibleMotion);
+  else mountVisibleMotion();
+  setTimeout(mountVisibleMotion,200);
+})();
