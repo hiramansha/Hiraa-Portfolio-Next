@@ -18,9 +18,9 @@ export default function ProjectsPage() {
           <p style={{ color: "var(--muted)", maxWidth: "640px", margin: "0 auto" }}>Responsive web applications, REST API integrations, and full-stack projects built by Hira Mansha.</p>
         </div>
         <div style={{ display: "flex", justifyContent: "center", gap: "12px", flexWrap: "wrap", marginBottom: "32px" }}>
-          <button type="button" onClick={() => setFilter("all")} className={filter === "all" ? "btn-primary" : "btn-secondary"}>All Projects (9)</button>
-          <button type="button" onClick={() => setFilter("frontend")} className={filter === "frontend" ? "btn-primary" : "btn-secondary"}>Frontend &amp; UI (5)</button>
-          <button type="button" onClick={() => setFilter("api")} className={filter === "api" ? "btn-primary" : "btn-secondary"}>APIs &amp; Full-Stack (4)</button>
+          <button type="button" onClick={() => setFilter("all")} style={{ padding: "9px 18px", borderRadius: "999px", border: filter === "all" ? "1px solid var(--accent)" : "1px solid rgba(148,163,184,0.22)", background: filter === "all" ? "var(--accent)" : "rgba(15,23,42,0.65)", color: filter === "all" ? "#090d16" : "var(--text)", fontWeight: 600, fontSize: "13px", cursor: "pointer" }}>All Projects (9)</button>
+          <button type="button" onClick={() => setFilter("frontend")} style={{ padding: "9px 18px", borderRadius: "999px", border: filter === "frontend" ? "1px solid var(--accent)" : "1px solid rgba(148,163,184,0.22)", background: filter === "frontend" ? "var(--accent)" : "rgba(15,23,42,0.65)", color: filter === "frontend" ? "#090d16" : "var(--text)", fontWeight: 600, fontSize: "13px", cursor: "pointer" }}>Frontend &amp; UI (5)</button>
+          <button type="button" onClick={() => setFilter("api")} style={{ padding: "9px 18px", borderRadius: "999px", border: filter === "api" ? "1px solid var(--accent)" : "1px solid rgba(148,163,184,0.22)", background: filter === "api" ? "var(--accent)" : "rgba(15,23,42,0.65)", color: filter === "api" ? "#090d16" : "var(--text)", fontWeight: 600, fontSize: "13px", cursor: "pointer" }}>APIs &amp; Full-Stack (4)</button>
         </div>
         <div className="grid-3">
           {filtered.map((p) => (
