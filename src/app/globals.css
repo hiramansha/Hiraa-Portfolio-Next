@@ -817,3 +817,12 @@ body { padding-top: 96px !important; }
 
 /* INSTANT_TOP_SCROLL */
 html, body { scroll-behavior: auto !important; }
+
+/* GUARANTEED_SKILL_BAR_FILL */
+.bar-track { overflow: hidden !important; position: relative !important; }
+.bar-fill { display: block !important; height: 100% !important; border-radius: inherit !important; background: linear-gradient(90deg, #e07a16 0%, #2a9d8f 100%) !important; transform-origin: left center; animation: fillSkillBar 1s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+.bar-fill[data-width="90%"] { width: 90% !important; }
+.bar-fill[data-width="92%"] { width: 92% !important; }
+.bar-fill[data-width="85%"] { width: 85% !important; }
+.bar-fill[data-width="88%"] { width: 88% !important; }
+@keyframes fillSkillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
