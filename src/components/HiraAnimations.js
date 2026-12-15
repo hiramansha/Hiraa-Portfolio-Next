@@ -5,29 +5,13 @@ export default function HiraAnimations(){
   const pathname = usePathname();
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo({ top: 0, behavior: "instant" });
-    const targets = document.querySelectorAll("section, .glass-panel, .card, .project-card, .skill-card");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("hm-anim-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    targets.forEach((el) => {
-      el.classList.add("hm-anim-ready");
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
-        el.classList.add("hm-anim-visible");
-      } else {
-        observer.observe(el);
-      }
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    document.querySelectorAll("[data-width], [data-percent], [data-progress], .skill-progress, .progress-fill, .bar-fill, .skill-bar-fill").forEach((el) => {
+      const raw = el.getAttribute("data-width") || el.getAttribute("data-percent") || el.getAttribute("data-progress") || el.style.width;
+      if (raw) el.style.width = String(raw).includes("%") ? String(raw) : String(raw) + "%";
     });
-    return () => observer.disconnect();
   }, [pathname]);
   return null;
 }
