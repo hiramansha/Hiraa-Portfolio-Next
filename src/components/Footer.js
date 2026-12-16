@@ -62,7 +62,7 @@ export default function Footer(){
               <li><a href="mailto:hiramansha527@gmail.com">✉ hiramansha527@gmail.com</a></li>
               <li><a href="tel:+923055767049">☎ +92 305 5767049</a></li>
               <li><span>📍 Johar Town, Lahore</span></li>
-              <li><a href="/Hira_Mansha_Resume.pdf" download>⬇ Download CV</a></li>
+              <li><a href="/Hira_Mansha_Resume.docx" download>⬇ Download CV</a></li>
             </ul>
           </div>
         </div>
