@@ -1109,3 +1109,8 @@ html.dark-theme .hm-footer-bottom {
 .project-thumb img { transition: transform 0.5s ease; }
 .project-thumb:hover img { transform: scale(1.06); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Mobile menu: clip-path was hiding the dropdown */
+@media (max-width: 960px) {
+  .nav-wrap { clip-path: none !important; border-radius: 14px; }
+}
