@@ -35,6 +35,23 @@ export default function SiteEffects() {
     };
     document.addEventListener("keydown", (e) => e.key === "Escape" && window.closeProjectModal(), { signal });
 
+    // 3D tilt and spotlight on cards (mouse only)
+    if (!reduce && window.matchMedia("(hover: hover)").matches) {
+      let card = null;
+      const reset = () => { if (card) card.style.rotate = ""; card = null; };
+      document.addEventListener("pointermove", (e) => {
+        const next = e.target.closest?.(".glass-panel, .stat-card, .skill-tile");
+        if (next !== card) reset();
+        card = next;
+        if (!card || card.closest("#projectModal, .pf-modal-backdrop") || card.querySelector("form")) return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty("--mx", e.clientX - r.left + "px");
+        card.style.setProperty("--my", e.clientY - r.top + "px");
+        card.style.rotate = `${-y} ${x} 0 ${Math.hypot(x, y) * 14}deg`;
+      }, { signal, passive: true });
+    }
+
     // Scroll progress bar
     const bar = document.getElementById("scrollBar");
     const onScroll = () => {

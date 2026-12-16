@@ -9,6 +9,15 @@ import Footer from "../components/Footer";
 export const metadata = {
   title: "Hira Mansha | Full-Stack Web Developer",
   description: "Personal portfolio of Hira Mansha — Full-Stack Web Developer.",
+  metadataBase: new URL("https://hiraa-portfolio-next-ochre.vercel.app"),
+  openGraph: {
+    title: "Hira Mansha | Full-Stack Web Developer",
+    description: "Projects, skills and contact details of Hira Mansha.",
+    url: "/",
+    type: "website",
+    images: ["/profile.jpg"],
+  },
+  twitter: { card: "summary_large_image", images: ["/profile.jpg"] },
 };
 
 export default function RootLayout({ children }) {

@@ -11,7 +11,7 @@ export const ALL_HIRA_PROJECTS = [
     title: "Ayto HomeFinder",
     desc: "Property and home discovery web application designed for browsing listings cleanly across devices.",
     role: "Developed user-friendly search and listing views, responsive UI cards, and deployment setup on Vercel.",
-    stack: ["React", "Next.js", "JavaScript", "CSS3", "Vercel"],
+    stack: ["React", "TypeScript", "TanStack Start", "Vercel"],
     live: "https://ayto-homefinder.vercel.app",
     repo: "https://github.com/hiramansha/ayto-homefinder"
   },
