@@ -1114,3 +1114,48 @@ html.dark-theme .hm-footer-bottom {
 @media (max-width: 960px) {
   .nav-wrap { clip-path: none !important; border-radius: 14px; }
 }
+
+/* ===== Visual upgrade ===== */
+/* Fade between pages (opacity only, so fixed modals keep working) */
+.page-transition { animation: pageIn 0.5s ease both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Moving colour glow behind the hero */
+.hero-section { isolation: isolate; }
+.hero-section::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(420px circle at 20% 35%, var(--beam-1), transparent 70%),
+    radial-gradient(460px circle at 80% 55%, var(--beam-2), transparent 70%),
+    radial-gradient(360px circle at 55% 85%, rgba(244, 114, 182, 0.16), transparent 70%);
+  filter: blur(10px);
+  animation: aurora 10s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  from { transform: translate3d(-5%, -3%, 0) scale(1); }
+  to { transform: translate3d(5%, 4%, 0) scale(1.18); }
+}
+
+/* Glow around the profile photo */
+.orbit-stage .orbit-ring-outer { animation: photoGlow 3.5s ease-in-out infinite alternate; }
+@keyframes photoGlow {
+  from { filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.25)); }
+  to { filter: drop-shadow(0 0 30px rgba(251, 191, 36, 0.55)); }
+}
+
+/* Bigger project images with a shine on hover */
+.project-thumb { height: 230px; position: relative; }
+.project-thumb .pf-thumb-img { height: 230px !important; }
+.project-thumb::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-18deg); transition: left 0.7s ease;
+}
+.glass-panel:hover .project-thumb::after { left: 130%; }
+
+/* Button lift */
+.btn-primary-glow, .btn-glass { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.btn-primary-glow:hover, .btn-glass:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  .page-transition, .hero-section::before, .orbit-stage .orbit-ring-outer { animation: none !important; }
+}

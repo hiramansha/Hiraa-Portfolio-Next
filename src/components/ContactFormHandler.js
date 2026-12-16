@@ -1,40 +1,50 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+
+// FormSubmit emails each message to this address (activate once via the email it sends)
+const ENDPOINT = "https://formsubmit.co/ajax/hiramansha527@gmail.com";
+
 export default function ContactFormHandler() {
   const pathname = usePathname();
   useEffect(() => {
-    const forms = document.querySelectorAll("form");
-    forms.forEach((form) => {
-      if (form.dataset.hiraContactBound) return;
-      form.dataset.hiraContactBound = "1";
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const btn = form.querySelector("button[type=submit], button");
-        const origHtml = btn ? btn.innerHTML : "";
-        if (btn) { btn.disabled = true; btn.innerHTML = "Sending Message..."; }
-        const inputs = form.querySelectorAll("input, select, textarea");
-        const payload = {};
-        inputs.forEach((el, i) => { payload[el.name || el.placeholder || ("field_" + i)] = el.value; });
-        try {
-          const saved = JSON.parse(localStorage.getItem("hira_messages") || "[]");
-          saved.push({ ...payload, date: new Date().toLocaleString() });
-          localStorage.setItem("hira_messages", JSON.stringify(saved));
-          await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-        } catch (_) {}
-        let banner = form.querySelector(".hira-form-success");
-        if (!banner) {
-          banner = document.createElement("div");
-          banner.className = "hira-form-success";
-          banner.style.cssText = "margin-top:16px;padding:14px 18px;border-radius:10px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.55);color:#10b981;font-weight:600;font-size:14px;text-align:center;animation:hiraKineticEnter 0.4s ease both;";
-          form.appendChild(banner);
-        }
-        banner.innerHTML = "✓ Thank you! Your message has been sent and saved successfully.";
+    const form = document.getElementById("contactForm");
+    if (!form) return;
+    const ac = new AbortController();
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("statusMsg");
+      const val = (id) => document.getElementById(id).value;
+      const label = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      status.textContent = "";
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: val("senderName"),
+            email: val("senderEmail"),
+            subject: val("senderSubject"),
+            message: val("senderMessage"),
+            _subject: "Portfolio message: " + val("senderSubject"),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || String(data.success) !== "true") throw new Error("not sent");
+        status.style.color = "#10b981";
+        status.textContent = "Your message has been sent. Thank you!";
         form.reset();
-        if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
-        setTimeout(() => { if (banner) banner.remove(); }, 6000);
-      });
-    });
+      } catch {
+        status.style.color = "#ef4444";
+        status.textContent = "Message could not be sent. Please email hiramansha527@gmail.com directly.";
+      }
+      btn.disabled = false;
+      btn.innerHTML = label;
+    }, { signal: ac.signal });
+    return () => ac.abort();
   }, [pathname]);
   return null;
 }
