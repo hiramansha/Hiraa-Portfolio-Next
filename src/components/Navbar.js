@@ -31,7 +31,7 @@ export default function Navbar() {
         router.push(href, { scroll: true }); document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
       }
       const navMenu = hRef.current && hRef.current.querySelector(".nav-links, .nav-menu, nav ul");
-      if (navMenu) navMenu.classList.remove("active");
+      if (navMenu) navMenu.classList.remove("open");
     };
     document.addEventListener("click", handleSpaLinks);
     return () => document.removeEventListener("click", handleSpaLinks);
@@ -47,16 +47,7 @@ export default function Navbar() {
     });
     const saved = localStorage.getItem("portfolioTheme");
     applyExactOriginalTheme(saved !== "light");
-    const old = document.getElementById("orig-site-js");
-    if (old) old.remove();
-    const s = document.createElement("script");
-    s.id = "orig-site-js";
-    s.src = "/script.js?v=" + Date.now();
-    document.body.appendChild(s);
-    const t = setTimeout(() => {
-      if (typeof window.__runHiraEffects === "function") window.__runHiraEffects(); if (typeof window.__fillBars === "function") window.__fillBars();
-    }, 80);
-    return () => clearTimeout(t);
+    h.querySelector(".nav-links")?.classList.remove("open");
   }, [pathname]);
 
   const handleHeaderClick = (e) => {
@@ -68,11 +59,11 @@ export default function Navbar() {
       applyExactOriginalTheme(willBeDark);
       return;
     }
-    const menuBtn = e.target.closest("#menuToggle, #menu-toggle, .menu-toggle, .hamburger");
+    const menuBtn = e.target.closest("#mobileToggle");
     if (menuBtn && hRef.current) {
       e.preventDefault();
       const navMenu = hRef.current.querySelector(".nav-links, .nav-menu, nav ul");
-      if (navMenu) navMenu.classList.toggle("active");
+      if (navMenu) navMenu.classList.toggle("open");
     }
   };
 

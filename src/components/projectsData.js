@@ -13,7 +13,7 @@ export const ALL_HIRA_PROJECTS = [
     role: "Developed user-friendly search and listing views, responsive UI cards, and deployment setup on Vercel.",
     stack: ["React", "Next.js", "JavaScript", "CSS3", "Vercel"],
     live: "https://ayto-homefinder.vercel.app",
-    repo: "https://github.com/hiramansha"
+    repo: "https://github.com/hiramansha/ayto-homefinder"
   },
   {
     title: "AASRA Foundation",

@@ -859,20 +859,7 @@ body { padding-top: 96px !important; }
 html.dark-theme #hira-kinetic-ticker span {
   color: #38bdf8;
 }
-.glass-panel {
-  animation: hiraSmoothRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both, hiraGlowPulse 4s ease-in-out infinite !important;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease !important;
-}
-.glass-panel:hover {
-  transform: translateY(-8px) scale(1.015) !important;
-  filter: brightness(1.06) drop-shadow(0 12px 22px rgba(224, 122, 22, 0.25)) !important;
-}
-h1, h2 {
-  animation: hiraSmoothRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-header ~ div img, .hero-img, .profile-img {
-  animation: hiraContinuousFloat 4s ease-in-out infinite !important;
-}
+
 
 
 
@@ -1108,3 +1095,17 @@ html.dark-theme .hm-footer-bottom {
 .pf-modal-card{animation:pfModalPop 0.28s cubic-bezier(0.22,1,0.36,1) both}
 .glass-panel{transition:transform 0.3s cubic-bezier(0.22,1,0.36,1),box-shadow 0.3s ease}
 @media (prefers-reduced-motion:reduce){.pf-page-enter,.pf-hero-rise,.pf-tabs-rise,.pf-card-motion,.pf-thumb-img,.pf-filter-btn,.pf-pill,.pf-link,.pf-modal-backdrop,.pf-modal-card,.glass-panel{animation:none!important;transition:none!important}}
+
+/* Home hero: one load sequence */
+.hero-grid > div:first-child > * { animation: hiraSmoothRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-grid > div:first-child > :nth-child(2) { animation-delay: 0.1s; }
+.hero-grid > div:first-child > :nth-child(3) { animation-delay: 0.2s; }
+.hero-grid > div:first-child > :nth-child(4) { animation-delay: 0.3s; }
+.hero-grid > div:first-child > :nth-child(5) { animation-delay: 0.4s; }
+.hero-grid > div:first-child > :nth-child(6) { animation-delay: 0.5s; }
+.orbit-stage { animation: hiraSmoothRise 0.9s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.glass-panel:not(.reveal) { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.glass-panel:not(.reveal):hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--accent); }
+.project-thumb img { transition: transform 0.5s ease; }
+.project-thumb:hover img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

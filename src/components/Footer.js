@@ -26,7 +26,7 @@ export default function Footer(){
               <a href="https://github.com/hiramansha" target="_blank" rel="noreferrer" aria-label="GitHub" className="hm-hex-icon hm-hex-primary">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.02c-3.22.7-3.9-1.38-3.9-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.42-5.29 5.71.41.36.78 1.07.78 2.15v3.19c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hm-hex-icon">
+              <a href="https://www.linkedin.com/in/Hira-mansha" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hm-hex-icon">
                 <span style={{fontWeight:800,fontSize:"13px",letterSpacing:"-0.5px",lineHeight:1}}>in</span>
               </a>
               <a href="mailto:hiramansha527@gmail.com" aria-label="Email" className="hm-hex-icon">
@@ -68,7 +68,7 @@ export default function Footer(){
         </div>
         <div className="hm-footer-bottom">
           <span>© 2026 Hira Mansha. All rights reserved.</span>
-          <span>Built with HTML, CSS, JS &amp; Cloudflare D1 ♥</span>
+          <span>Built with Next.js &amp; React ♥</span>
         </div>
       </div>
     </footer>

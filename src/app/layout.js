@@ -1,10 +1,10 @@
 import "./globals.css";
-import HiraAnimations from "../components/HiraAnimations";
+import SiteEffects from "../components/SiteEffects";
 import ContactFormHandler from "../components/ContactFormHandler";
 import Navbar from "../components/Navbar";
 import ProjectsEnricher from "../components/ProjectsEnricher";
 import Footer from "../components/Footer";
-import Script from "next/script";
+
 
 export const metadata = {
   title: "Hira Mansha | Full-Stack Web Developer",
@@ -21,12 +21,12 @@ export default function RootLayout({ children }) {
       <script dangerouslySetInnerHTML={{ __html: `(function(){try{var s=localStorage.getItem("portfolioTheme");var d=(s!=="light");document.documentElement.classList.toggle("dark-theme",d);if(document.body){document.body.classList.toggle("light-mode",d);}else{document.addEventListener("DOMContentLoaded",function(){document.body.classList.toggle("light-mode",d);});}}catch(e){}})();` }} /></head>
       <body>
         <Navbar />
-        <HiraAnimations />
+        <SiteEffects />
         <ProjectsEnricher />
         <ContactFormHandler />
         <main>{children}</main>
         <Footer />
-              <Script src="/script.js" strategy="afterInteractive" />
+              
       </body>
     </html>
   );
